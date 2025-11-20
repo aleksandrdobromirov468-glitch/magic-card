@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Price Card</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212; /* Темный фон */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+        .card {
+            /* Градиент Черно-Красный */
+            background: linear-gradient(135deg, #1a1a1a 0%, #8a0000 100%);
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(183, 28, 28, 0.4); /* Красное свечение */
+            position: relative;
+            border: 1px solid #333;
+        }
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+        .value-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .user-id-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px dashed #555;
+        }
+        .big-id {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-family: monospace;
+            color: #ff4d4d;
+        }
+        .footer-text {
+            margin-top: 20px;
+            background-color: #1e1e1e;
+            color: #ccc;
+            padding: 15px;
+            border-radius: 15px;
+            max-width: 350px;
+            width: 100%;
+            box-sizing: border-box;
+            border-left: 5px solid #d32f2f;
+        }
+        .footer-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+            margin-bottom: 5px;
+        }
+        .footer-desc {
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo">🏎️ MAGIC PRICE</div>
+        <div class="subtitle">Автоаксессуары</div>
+
+        <div class="info-row">
+            <span>Ваши бонусы</span>
+            <span>ID Клиента</span>
+        </div>
+        <div class="value-row">
+            <span id="balance">...</span>
+            <span id="user-id">...</span>
+        </div>
+
+        <!-- Вместо QR кода показываем крупно ID для продавца -->
+        <div class="user-id-box">
+            <div style="font-size: 10px; margin-bottom: 5px; color: #aaa;">ПОКАЖИТЕ ЭТОТ ID ПРОДАВЦУ</div>
+            <div class="big-id" id="big-user-id">00000</div>
+        </div>
+    </div>
+
+    <div class="footer-text">
+        <div class="footer-title">УСЛОВИЯ ЛОЯЛЬНОСТИ</div>
+        <div class="footer-desc">
+            • Копите баллы с каждой покупки.<br>
+            • Оплачивайте ими автотовары.<br>
+            • ⚠️ Баллы сгорают, если нет покупок 3 месяца.
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); 
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('user_id') || '777777';
+        const balance = urlParams.get('balance') || '0'; // Теперь баланс тоже передаем
+
+        document.getElementById('user-id').innerText = userId;
+        document.getElementById('big-user-id').innerText = userId;
+        document.getElementById('balance').innerText = balance;
+    </script>
+</body>
+</html>
